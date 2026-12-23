@@ -1,0 +1,426 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF417 - 2D Barcode Generator Test</title>
+    
+    <script src="bcmath-min.js" type="text/javascript"></script>
+    <script src="pdf417-min.js" type="text/javascript"></script>	    
+
+    <script>  
+       function generateBoardingString(variables) {
+    const {
+        name,           // 姓名
+        segment,        // 航段
+        airlineCode,    // 航司二字码
+        flightNumber,   // 航班号
+        dayOfYear,      // 今年的第几天
+        cabinClass,     // 舱位
+        seatNumber,     // 座位号
+        boardingSeq     // 登机序号
+    } = variables;
+
+    // 1. 固定开头 "M1"
+    let result = "M1";
+    
+    // 2. 姓名 (第3位到第22位，共20个字符，不足补空格)
+    result += name.padEnd(20, " ").substring(0, 20);
+    
+    // 3. 固定空格 (第23位到第30位，8个空格)
+    result += " ".repeat(8);
+    
+    // 4. 航段 (第31位到第36位，共6个字符，不足往后补空格)
+    result += segment.padEnd(6, " ").substring(0, 6);
+    
+    // 5. 航司二字码 (第37位到第38位，2个字符)
+    result += airlineCode.substring(0, 2);
+    
+    // 6. 第39位空格
+    result += " ";
+    
+    // 7. 航班号 (第40位到第44位，共5个字符，不足往后补空格)
+    result += flightNumber.padEnd(5, " ").substring(0, 5);
+    
+    // 8. 今年的第几天 (第45位到第47位，3位数字)
+    result += dayOfYear.toString().padStart(3, "0").substring(0, 3);
+    
+    // 9. 舱位 (第48位，1个字符)
+    result += cabinClass.substring(0, 1);
+    
+    // 10. 座位号 (第49位到第52位，共4个字符，不足往前补空格)
+    result += seatNumber.padStart(4, "0").substring(0, 4);
+    
+    // 11. 登机序号 (第53位到第56位，共4位数字，不足往前补0)
+    result += boardingSeq.toString().padStart(4, "0").substring(0, 4);
+    
+    // 12. 第57位空格
+    result += " ";
+    
+    // 13. 固定内容 "100" (第58位到第60位)
+    result += "100";
+    
+    return result;
+}
+
+// 计算日期是一年中的第几天
+function calculateDayOfYear(date) {
+    const start = new Date(date.getFullYear(), 0, 0);
+    const diff = date - start;
+    const oneDay = 1000 * 60 * 60 * 24;
+    return Math.floor(diff / oneDay);
+}
+
+// 初始化日期选择器
+function initDatePicker() {
+    const datePicker = document.getElementById('datePicker');
+    const dayOfYearInput = document.getElementById('dayOfYear');
+    
+    // 设置默认值为今天
+    const today = new Date();
+    const dayOfYear = calculateDayOfYear(today);
+    datePicker.valueAsDate = today;
+    dayOfYearInput.value = dayOfYear;
+    
+    // 监听日期变化
+    datePicker.addEventListener('change', function() {
+        if (this.value) {
+            const selectedDate = new Date(this.value);
+            const dayOfYear = calculateDayOfYear(selectedDate);
+            dayOfYearInput.value = dayOfYear;
+        }
+    });
+    
+    // 监听手动输入天数变化
+    dayOfYearInput.addEventListener('input', function() {
+        // 验证输入范围
+        if (this.value < 1) this.value = 1;
+        if (this.value > 366) this.value = 366;
+    });
+}
+
+window.onload = function() { 
+    const testa={
+        name: "CESHIYI",            // 姓名
+        segment: "KMGLJG",          // 航段
+        airlineCode: "GS",          // 航司二字码
+        flightNumber: "3344T",      // 航班号
+        dayOfYear: 320,             // 今年的第几天
+        cabinClass: "Y",            // 舱位
+        seatNumber: "056K",         // 座位号
+        boardingSeq: 1              // 登机序号
+    };
+
+    var huba=generateBoardingString(testa)
+    var textToEncode = document.getElementById("textToEncode");
+    textToEncode.value = huba;
+    
+    // 设置示例值
+
+    
+    // 初始化日期选择器
+    initDatePicker();
+    
+    PDF417.init(textToEncode.value);           	
+    generateBarcode();
+}
+
+function generate() {
+    const test={
+        name: "CESHIYI",            // 姓名
+        segment: "KMGLJG",          // 航段
+        airlineCode: "GS",          // 航司二字码
+        flightNumber: "3344T",      // 航班号
+        dayOfYear: 320,             // 今年的第几天
+        cabinClass: "Y",            // 舱位
+        seatNumber: "056K",         // 座位号
+        boardingSeq: 1              // 登机序号
+    };
+
+    test.name=document.getElementById("name").value;
+    test.segment=document.getElementById("segment").value;
+    test.airlineCode=document.getElementById("airlineCode").value;
+    test.flightNumber=document.getElementById("flightNumber").value;
+    test.dayOfYear=document.getElementById("dayOfYear").value;
+    test.cabinClass=document.getElementById("cabinClass").value;
+    test.seatNumber=document.getElementById("seatNumber").value;
+    test.boardingSeq=document.getElementById("boardingSeq").value;
+
+    var hub=generateBoardingString(test)
+    var textToEncode = document.getElementById("textToEncode");
+    textToEncode.value = hub;
+
+    PDF417.init(textToEncode.value);             
+    generateBarcode();
+}
+
+function generateBarcode() {
+    var barcode = PDF417.getBarcodeArray();
+
+    // 根据屏幕宽度动态调整块大小
+    var screenWidth = window.innerWidth;
+    var blockSize = screenWidth < 768 ? 1 : 2; // 移动端使用1px，桌面端使用2px
+
+    // 创建canvas元素
+    var container = document.getElementById('barcode');
+    // 清除现有内容
+    while (container.firstChild) {
+        container.removeChild(container.firstChild);
+    }
+
+    var canvas = document.createElement('canvas');
+    canvas.width = blockSize * barcode['num_cols'];
+    canvas.height = blockSize * barcode['num_rows'];
+    container.appendChild(canvas);
+
+    var ctx = canvas.getContext('2d');                    
+
+    // 绘制条形码
+    var y = 0;
+    // 遍历每一行
+    for (var r = 0; r < barcode['num_rows']; ++r) {
+        var x = 0;
+        // 遍历每一列
+        for (var c = 0; c < barcode['num_cols']; ++c) {
+            if (barcode['bcode'][r][c] == 1) {                        
+                ctx.fillRect(x, y, blockSize, blockSize);
+            }
+            x += blockSize;
+        }
+        y += blockSize;
+    }       
+}
+    
+    </script>
+    
+</head>
+
+<body>
+    <div class="container">
+        <h1>PDF417 登机牌条码生成器</h1>
+        
+        <div class="input-section">
+            <div class="form-group">
+                <label for="name">名字全拼</label>
+                <input type="text" id="name" class="form-input" placeholder="例如: CESHIYI">
+            </div>
+            
+            <div class="form-group">
+                <label for="segment">航段</label>
+                <input type="text" id="segment" class="form-input" placeholder="例如: KMGLJG">
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="airlineCode">航司二字码</label>
+                    <input type="text" id="airlineCode" class="form-input" placeholder="例如: GS">
+                </div>
+                
+                <div class="form-group">
+                    <label for="flightNumber">航班号</label>
+                    <input type="text" id="flightNumber" class="form-input" placeholder="例如: 3344T">
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="datePicker">选择日期</label>
+                    <input type="date" id="datePicker" class="form-input">
+                </div>
+                
+                <div class="form-group">
+                    <label for="dayOfYear">一年中的第几天</label>
+                    <input type="number" id="dayOfYear" class="form-input" placeholder="例如: 320" min="1" max="366">
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="cabinClass">舱位</label>
+                    <input type="text" id="cabinClass" class="form-input" placeholder="例如: Y">
+                </div>
+                
+                <div class="form-group">
+                    <label for="seatNumber">座位号</label>
+                    <input type="text" id="seatNumber" class="form-input" placeholder="例如: 056K">
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="boardingSeq">登机序号</label>
+                <input type="number" id="boardingSeq" class="form-input" placeholder="例如: 1">
+            </div>
+        </div>
+        
+        <div class="action-section">
+            <button class="generate-btn" onclick="generate()">生成条码</button>
+        </div>
+        
+        <div class="output-section">
+            <h2>编码字符串</h2>
+            <textarea id="textToEncode" class="encoded-text" readonly></textarea>
+            
+            <h2>PDF417 2D 条码</h2>
+            <div id="barcode" class="barcode-container"></div>
+        </div>
+    </div>
+</body>
+
+<style>
+    /* 基础样式 */
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+    
+    body {
+        font-family: Arial, sans-serif;
+        line-height: 1.6;
+        color: #333;
+        background-color: #f5f5f5;
+        padding: 10px;
+    }
+    
+    .container {
+        max-width: 800px;
+        margin: 0 auto;
+        background-color: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    
+    h1 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #2c3e50;
+    }
+    
+    h2 {
+        margin: 20px 0 10px;
+        color: #2c3e50;
+        border-bottom: 1px solid #eee;
+        padding-bottom: 5px;
+    }
+    
+    /* 输入区域样式 */
+    .input-section {
+        margin-bottom: 20px;
+    }
+    
+    .form-group {
+        margin-bottom: 15px;
+    }
+    
+    .form-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+    
+    .form-row .form-group {
+        flex: 1;
+        min-width: 150px;
+    }
+    
+    label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+        color: #555;
+    }
+    
+    .form-input {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-size: 16px; /* 防止iOS缩放 */
+    }
+    
+    /* 按钮样式 */
+    .action-section {
+        text-align: center;
+        margin: 25px 0;
+    }
+    
+    .generate-btn {
+        background-color: #3498db;
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        font-size: 16px;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: background-color 0.3s;
+    }
+    
+    .generate-btn:hover {
+        background-color: #2980b9;
+    }
+    
+    /* 输出区域样式 */
+    .encoded-text {
+        width: 100%;
+        height: 100px;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-family: monospace;
+        resize: vertical;
+        background-color: #f9f9f9;
+    }
+    
+    .barcode-container {
+        display: flex;
+        justify-content: center;
+        margin: 20px 0;
+        overflow-x: auto;
+    }
+    
+    /* 移动端优化 */
+    @media (max-width: 768px) {
+        .container {
+            padding: 15px;
+        }
+        
+        h1 {
+            font-size: 1.5rem;
+        }
+        
+        .form-row {
+            flex-direction: column;
+            gap: 0;
+        }
+        
+        .form-row .form-group {
+            min-width: 100%;
+        }
+        
+        .generate-btn {
+            width: 100%;
+            padding: 15px;
+        }
+    }
+    
+    @media (max-width: 480px) {
+        .container {
+            padding: 10px;
+        }
+        
+        h1 {
+            font-size: 1.3rem;
+        }
+        
+        h2 {
+            font-size: 1.1rem;
+        }
+        
+        .form-input {
+            padding: 8px;
+        }
+    }
+</style>
+</html>
