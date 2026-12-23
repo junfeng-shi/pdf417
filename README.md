@@ -28,7 +28,6 @@
 - TCPDF：Copyright (c) Nicola Asuni - Tecnick.com LTD
 - `bkuzmic/pdf417-js`：由 bkuzmic 移植维护
 - `bcmath-js`：bcmath-js 项目
-- 本仓库的后续修改：由 junfeng-shi 维护
 
 **LGPL 的核心义务（简要）**
 
