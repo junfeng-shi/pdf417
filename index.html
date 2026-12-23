@@ -12,59 +12,45 @@
     <script>  
        function generateBoardingString(variables) {
     const {
-        name,           // 姓名
-        segment,        // 航段
-        airlineCode,    // 航司二字码
-        flightNumber,   // 航班号
-        dayOfYear,      // 今年的第几天
-        cabinClass,     // 舱位
-        seatNumber,     // 座位号
-        boardingSeq     // 登机序号
+        name,           
+        segment,        
+        airlineCode,    
+        flightNumber,   
+        dayOfYear,      
+        cabinClass,     
+        seatNumber,     
+        boardingSeq    
     } = variables;
 
-    // 1. 固定开头 "M1"
     let result = "M1";
     
-    // 2. 姓名 (第3位到第22位，共20个字符，不足补空格)
     result += name.padEnd(20, " ").substring(0, 20);
     
-    // 3. 固定空格 (第23位到第30位，8个空格)
     result += " ".repeat(8);
     
-    // 4. 航段 (第31位到第36位，共6个字符，不足往后补空格)
     result += segment.padEnd(6, " ").substring(0, 6);
     
-    // 5. 航司二字码 (第37位到第38位，2个字符)
     result += airlineCode.substring(0, 2);
     
-    // 6. 第39位空格
     result += " ";
     
-    // 7. 航班号 (第40位到第44位，共5个字符，不足往后补空格)
     result += flightNumber.padEnd(5, " ").substring(0, 5);
     
-    // 8. 今年的第几天 (第45位到第47位，3位数字)
     result += dayOfYear.toString().padStart(3, "0").substring(0, 3);
     
-    // 9. 舱位 (第48位，1个字符)
     result += cabinClass.substring(0, 1);
     
-    // 10. 座位号 (第49位到第52位，共4个字符，不足往前补空格)
     result += seatNumber.padStart(4, "0").substring(0, 4);
     
-    // 11. 登机序号 (第53位到第56位，共4位数字，不足往前补0)
     result += boardingSeq.toString().padStart(4, "0").substring(0, 4);
     
-    // 12. 第57位空格
     result += " ";
     
-    // 13. 固定内容 "100" (第58位到第60位)
     result += "100";
     
     return result;
 }
 
-// 计算日期是一年中的第几天
 function calculateDayOfYear(date) {
     const start = new Date(date.getFullYear(), 0, 0);
     const diff = date - start;
@@ -72,18 +58,15 @@ function calculateDayOfYear(date) {
     return Math.floor(diff / oneDay);
 }
 
-// 初始化日期选择器
 function initDatePicker() {
     const datePicker = document.getElementById('datePicker');
     const dayOfYearInput = document.getElementById('dayOfYear');
     
-    // 设置默认值为今天
     const today = new Date();
     const dayOfYear = calculateDayOfYear(today);
     datePicker.valueAsDate = today;
     dayOfYearInput.value = dayOfYear;
     
-    // 监听日期变化
     datePicker.addEventListener('change', function() {
         if (this.value) {
             const selectedDate = new Date(this.value);
@@ -92,7 +75,6 @@ function initDatePicker() {
         }
     });
     
-    // 监听手动输入天数变化
     dayOfYearInput.addEventListener('input', function() {
         // 验证输入范围
         if (this.value < 1) this.value = 1;
@@ -102,14 +84,14 @@ function initDatePicker() {
 
 window.onload = function() { 
     const testa={
-        name: "CESHIYI",            // 姓名
-        segment: "KMGLJG",          // 航段
-        airlineCode: "GS",          // 航司二字码
-        flightNumber: "3344T",      // 航班号
-        dayOfYear: 320,             // 今年的第几天
-        cabinClass: "Y",            // 舱位
-        seatNumber: "056K",         // 座位号
-        boardingSeq: 1              // 登机序号
+        name: "CESHIYI",            
+        segment: "KMGLJG",          
+        airlineCode: "GS",          
+        flightNumber: "3344T",      
+        dayOfYear: 320,             
+        cabinClass: "Y",            
+        seatNumber: "056K",       
+        boardingSeq: 1              
     };
 
     var huba=generateBoardingString(testa)
@@ -119,7 +101,7 @@ window.onload = function() {
     // 设置示例值
 
     
-    // 初始化日期选择器
+
     initDatePicker();
     
     PDF417.init(textToEncode.value);           	
@@ -128,14 +110,14 @@ window.onload = function() {
 
 function generate() {
     const test={
-        name: "CESHIYI",            // 姓名
-        segment: "KMGLJG",          // 航段
-        airlineCode: "GS",          // 航司二字码
-        flightNumber: "3344T",      // 航班号
-        dayOfYear: 320,             // 今年的第几天
-        cabinClass: "Y",            // 舱位
-        seatNumber: "056K",         // 座位号
-        boardingSeq: 1              // 登机序号
+        name: "CESHIYI",           
+        segment: "PEKLJG",         
+        airlineCode: "GS",          
+        flightNumber: "3344T",      
+        dayOfYear: 320,             
+        cabinClass: "Y",           
+        seatNumber: "056K",        
+        boardingSeq: 1              
     };
 
     test.name=document.getElementById("name").value;
@@ -198,7 +180,7 @@ function generateBarcode() {
 
 <body>
     <div class="container">
-        <h1>PDF417 登机牌条码生成器</h1>
+        <h1>PDF417条码生成器</h1>
         
         <div class="input-section">
             <div class="form-group">
